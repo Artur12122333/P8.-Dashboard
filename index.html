@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="dashboard">
+        <div class="card profile-card">
+            <div class="profile-card__header">
+                <div class="profile-icon">
+                    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill-rule="evenodd" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="profile-card__info">
+                    <span class="report-for">Звіт для</span>
+                    <h1 class="user-name">Артур Свінцицький</h1>
+                </div>
+            </div>
+            <div class="profile-card__time-toggles">
+                <a href="#" class="time-toggle" data-timeframe="daily">Щоденно</a>
+                <a href="#" class="time-toggle active" data-timeframe="weekly">Щотижня</a>
+                <a href="#" class="time-toggle" data-timeframe="monthly">Щомісяця</a>
+            </div>
+        </div>
+        
+        <div class="activities-grid">
+            </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

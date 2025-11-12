@@ -1,0 +1,306 @@
+:root {
+    /* Кольори */
+    --clr-dark-blue: hsl(226, 43%, 10%); /* Основний фон */
+    --clr-dark-card: hsl(235, 46%, 20%); /* Фон карток активності */
+    --clr-dark-profile: hsl(241, 46%, 15%); /* Фон картки профілю */
+    --clr-pale-blue: hsl(236, 100%, 87%); /* Для неактивних посилань */
+    --clr-desaturated-blue: hsl(235, 45%, 61%); /* Для тексту-підказки */
+    --clr-white: hsl(0, 0%, 100%);
+    --clr-profile-bg: hsl(250, 40%, 45%); /* Фіолетовий фон профілю */
+    
+    /* Кольори для іконок/карток */
+    --clr-work: hsl(15, 100%, 70%); /* Orange */
+    --clr-play: hsl(195, 74%, 62%); /* Soft Blue */
+    --clr-study: hsl(348, 100%, 65%); /* Light Red/Pink */
+    --clr-exercise: hsl(145, 58%, 55%); /* Lime Green */
+    --clr-social: hsl(264, 64%, 52%); /* Violet */
+    --clr-self-care: hsl(43, 84%, 65%); /* Yellow */
+
+    /* Розміри */
+    --card-radius: 15px;
+    --card-hover-bg: hsl(235, 46%, 30%);
+}
+
+/* Скидання стилів та базові налаштування */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background-color: var(--clr-dark-blue);
+    color: var(--clr-white);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.5;
+    padding: 20px;
+}
+
+/* Основний макет інформаційної панелі */
+.dashboard {
+    display: grid;
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+    /* На великих екранах: 4 колонки */
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+        "profile work play study"
+        "profile exercise social self-care";
+}
+
+/* Адаптивність для планшетів (2 колонки) */
+@media (max-width: 1024px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas: 
+            "profile profile"
+            "work play"
+            "study exercise"
+            "social self-care";
+        max-width: 700px;
+    }
+}
+
+/* Адаптивність для мобільних (1 колонка) */
+@media (max-width: 600px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "profile"
+            "work"
+            "play"
+            "study"
+            "exercise"
+            "social"
+            "self-care";
+        padding: 0 15px;
+    }
+}
+
+
+/* Загальні стилі для карток */
+.card {
+    border-radius: var(--card-radius);
+    overflow: hidden;
+}
+
+/* ------------------ Картка Профілю ------------------ */
+
+.profile-card {
+    grid-area: profile;
+    background-color: var(--clr-dark-card);
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-card__header {
+    background-color: var(--clr-profile-bg);
+    padding: 35px;
+    border-radius: var(--card-radius);
+    flex-grow: 1; /* Займати максимум місця */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Видаляємо overflow: hidden, якщо він створює проблеми з текстом */
+    /* text-overflow: ellipsis; */ /* Можливо, для довгого тексту */
+    /* white-space: nowrap; */ /* Щоб прізвище залишалось в один рядок */
+    overflow: hidden; /* Перевизначено тут, щоб запобігти виходу тексту */
+    position: relative; /* Для правильного відображення вмісту */
+    z-index: 1; /* Щоб вміст був над фоном */
+}
+
+/* Аватар */
+.profile-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--clr-white);
+    background-color: var(--clr-profile-bg); /* фон для svg */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Щоб аватар не зменшувався */
+}
+
+.profile-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+.report-for {
+    font-size: 0.9rem;
+    color: var(--clr-pale-blue);
+    font-weight: 300;
+}
+
+.user-name {
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    /* Додаємо властивості, щоб прізвище було повністю видимим */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal; /* Дозволяє тексту переноситись, якщо місця замало */
+    word-break: break-word; /* Розбиває довгі слова */
+}
+
+/* Мобільний вигляд профілю */
+@media (max-width: 600px) {
+    .profile-card__header {
+        align-items: center;
+    }
+    .user-name {
+        font-size: 1.5rem;
+    }
+}
+
+/* Перемикач часу */
+.profile-card__time-toggles {
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+/* Мобільний вигляд перемикача */
+@media (max-width: 600px) {
+    .profile-card__time-toggles {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.time-toggle {
+    text-decoration: none;
+    color: var(--clr-desaturated-blue);
+    font-size: 1.1rem;
+    font-weight: 400;
+    transition: color 0.2s ease;
+}
+
+/* Стани наведення для перемикачів */
+.time-toggle:hover {
+    color: var(--clr-white);
+}
+
+.time-toggle.active {
+    color: var(--clr-white);
+    font-weight: 500;
+}
+
+/* ------------------ Картки Активностей ------------------ */
+
+/* Стили для окремих карток (зверху іконка, знизу контент) */
+.activity-card {
+    background-color: var(--clr-dark-card);
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-top: 40px; /* Місце для іконки */
+}
+
+/* Динамічні grid-area для кожної картки */
+.activity-card[data-title="Work"] { grid-area: work; background-color: var(--clr-work); }
+.activity-card[data-title="Play"] { grid-area: play; background-color: var(--clr-play); }
+.activity-card[data-title="Study"] { grid-area: study; background-color: var(--clr-study); }
+.activity-card[data-title="Exercise"] { grid-area: exercise; background-color: var(--clr-exercise); }
+.activity-card[data-title="Social"] { grid-area: social; background-color: var(--clr-social); }
+.activity-card[data-title="Self Care"] { grid-area: self-care; background-color: var(--clr-self-care); }
+
+
+/* Стилізація іконок (замість фонового зображення, використаємо SVG як плейсхолдер) */
+.activity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 15px;
+    width: 70px;
+    height: 70px;
+    /* Змінено: Прибрано білий фон, залишаючи його прозорим або повністю прибравши */
+    /* background-color: rgba(255, 255, 255, 0.1); */ /* Цей рядок закоментований або видалений */
+    border-radius: 0 0 10px 10px;
+    /* Переконайтеся, що іконки не відображаються як білі квадрати */
+    background-image: none; /* Забезпечуємо відсутність будь-якого фонового зображення */
+    background-color: transparent; /* Робимо його прозорим */
+}
+
+/* Контейнер для фактичного вмісту картки */
+.activity-card__content {
+    background-color: var(--clr-dark-card);
+    border-radius: var(--card-radius);
+    padding: 30px;
+    margin-top: auto; /* Притискає контент до низу */
+    transition: background-color 0.2s ease;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Стан наведення для контенту картки */
+.activity-card__content:hover {
+    background-color: var(--card-hover-bg);
+    cursor: pointer;
+}
+
+.activity-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.activity-card__title {
+    font-size: 1.15rem;
+    font-weight: 500;
+}
+
+/* Кнопка меню (три крапки) */
+.activity-card__menu-btn {
+    color: var(--clr-desaturated-blue);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.activity-card__menu-btn:hover {
+    color: var(--clr-white);
+}
+
+.activity-card__time {
+    display: flex;
+    flex-direction: column;
+}
+
+.current-time {
+    font-size: 3.5rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 8px;
+}
+
+.previous-time {
+    font-size: 0.9rem;
+    color: var(--clr-pale-blue);
+}
+
+/* Мобільний вигляд вмісту картки */
+@media (max-width: 600px) {
+    .activity-card__content {
+        padding: 25px;
+    }
+    .activity-card__time {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .current-time {
+        font-size: 2rem;
+        margin-bottom: 0;
+    }
+}
